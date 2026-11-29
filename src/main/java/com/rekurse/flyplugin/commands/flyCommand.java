@@ -92,7 +92,7 @@ public class flyCommand implements CommandExecutor {
 
         if (player.getAllowFlight()) {
             player.setAllowFlight(false);
-            player.setflying(false);
+            player.setFlying(false);
             player.sendMessage(Utils.mm("<red>Flight disabled!"));
         } else {
             player.setAllowFlight(true);
