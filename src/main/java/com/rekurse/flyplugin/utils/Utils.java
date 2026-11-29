@@ -3,7 +3,7 @@ package com.rekurse.flyplugin.utils;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.minimessage.MiniMessage;
 import net.kyori.adventure.text.minimessage.tag.resolver.TagResolver;
-import net.kyori.adventure.text.minimessage.tag.standard.Placeholder;
+import net.kyori.adventure.text.minimessage.tag.resolver.Placeholder;
 
 public final class Utils {
 
