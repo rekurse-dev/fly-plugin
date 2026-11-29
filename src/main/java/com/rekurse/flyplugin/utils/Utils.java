@@ -1,26 +1,23 @@
 package com.rekurse.flyplugin.utils;
 
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
-import net.md_5.bungee.api.ChatColor;
+import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.minimessage.MiniMessage;
+import net.kyori.adventure.text.minimessage.tag.resolver.TagResolver;
+import net.kyori.adventure.text.minimessage.tag.standard.Placeholder;
 
-public class Utils {
+public final class Utils {
 
-    // compile the pattern once as a constant
-    private static final Pattern HEX_PATTERN = Pattern.compile("#[a-fA-F0-9]{6}");
+    private static final MiniMessage MINI_MESSAGE = MiniMessage.miniMessage();
 
-    public static String colorize(String msg) {
-        if (msg == null) return null;
+    private Utils() {
+        // utility class
+    }
 
-        Matcher matcher = HEX_PATTERN.matcher(msg);
-        StringBuffer buffer = new StringBuffer();
+    public static Component mm(String message, TagResolver... placeholders) {
+        return MINI_MESSAGE.deserialize(message, placeholders);
+    }
 
-        while (matcher.find()) {
-            String hexCode = matcher.group();
-            matcher.appendReplacement(buffer, ChatColor.of(hexCode).toString());
-        }
-        matcher.appendTail(buffer);
-
-        return ChatColor.translateAlternateColorCodes('&', buffer.toString());
+    public static TagResolver playerPlaceholder(String playerName) {
+        return Placeholder.unparsed("player", playerName);
     }
 }
